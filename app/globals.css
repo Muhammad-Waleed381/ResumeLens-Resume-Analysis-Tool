@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-inter: 'Inter', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+  
+  /* Paperfolio Theme Colors */
+  --color-paper-bg: #FDFBF7;
+  --color-paper-card: #FFFFFF;
+  --color-paper-border: #1A1A1A;
+  --color-accent-yellow: #FFD23F;
+  --color-accent-red: #FF6B6B;
+  --color-accent-blue: #5465FF;
+  --color-accent-green: #0ead69;
+}
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+  
+  --paper-bg: #FDFBF7;
+  --paper-border: #1A1A1A;
+}
+
+body {
+  background-color: var(--paper-bg);
+  color: var(--paper-border);
+  background-image: radial-gradient(var(--paper-border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-attachment: fixed;
+  font-family: var(--font-inter);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-bg);
+  border-left: 2px solid var(--paper-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--paper-border);
+  border: 2px solid var(--paper-bg);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* Paper Utilities */
+@layer components {
+  .paper-card {
+    @apply bg-white border-2 border-black transition-all duration-200;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+
+  .paper-card:hover {
+    @apply -translate-y-[2px];
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+  }
+
+  .paper-button {
+    @apply px-6 py-3 bg-black text-white font-bold border-2 border-black transition-all duration-200;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,0);
+  }
+  
+  .paper-button:active {
+    @apply translate-y-[2px];
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,0);
+  }
+  
+  .paper-button:hover {
+    @apply -translate-y-[2px];
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+  }
+
+  .paper-button-secondary {
+    @apply px-6 py-3 bg-white text-black font-bold border-2 border-black transition-all duration-200;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+
+  .paper-button-secondary:hover {
+    @apply bg-yellow-100 -translate-y-[2px];
+    box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+  }
+
+  .paper-input {
+    @apply w-full p-4 bg-white border-2 border-black transition-all duration-200;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,0);
+  }
+  
+  .paper-input:focus {
+    @apply outline-none;
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+}
